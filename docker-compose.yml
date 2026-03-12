@@ -1,0 +1,43 @@
+version: '3.8'
+
+services:
+  copilot-hub:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: copilot-hub
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data:/app/data
+    environment:
+      - PORT=8000
+      - DB_PATH=/app/data/copilot_hub.db
+      - REGISTRATION_MODE=open
+      # - HTTPS_PROXY=your-proxy-url  # 如需代理
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+  # 可选：反向代理 (nginx)
+  # nginx:
+  #   image: nginx:latest
+  #   container_name: copilot-hub-nginx
+  #   restart: unless-stopped
+  #   ports:
+  #     - "80:80"
+  #     - "443:443"
+  #   volumes:
+  #     - ./nginx.conf:/etc/nginx/nginx.conf:ro
+  #     - ./data/certbot:/etc/letsencrypt
+  #   depends_on:
+  #     - copilot-hub
+
+# 网络配置
+networks:
+  default:
+    name: copilot-hub-network

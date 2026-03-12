@@ -1,0 +1,52 @@
+# Git
+.git
+.gitignore
+
+# Python
+__pycache__
+*.py[cod]
+*.pyo
+.venv
+venv
+*.egg-info
+dist
+build
+.eggs
+
+# 数据库和缓存
+*.db
+*.db-shm
+*.db-wal
+*.db.backup*
+backups/
+avatar_cache/
+static/
+
+# 测试
+.pytest_cache
+.coverage
+htmlcov/
+tests/
+
+# 前端源码（已构建到 dist）
+frontend/src
+frontend/node_modules
+
+# 开发脚本
+dev.sh
+deploy.sh
+start.bat
+install.ps1
+
+# IDE
+.idea
+.vscode
+*.swp
+*.swo
+
+# 其他
+.env
+.env.*
+*.log
+nohup.out
+.DS_Store
