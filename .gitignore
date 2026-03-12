@@ -1,0 +1,52 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.Python
+*.egg-info/
+dist/
+build/
+.eggs/
+.venv/
+venv/
+env/
+.env
+*.env
+
+# Database files — runtime data, not tracked
+*.db
+*.db-shm
+*.db-wal
+*.db.backup*
+*.db.overwritten_backup*
+hub.db
+
+# Backups & caches
+backups/
+avatar_cache/
+
+# Logs
+*.log
+nohup.out
+
+# Frontend build output
+frontend/dist/
+frontend/node_modules/
+
+# OS / Editor
+.DS_Store
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Test artifacts
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Deployment
+.local/
+.secret_key
+static/

@@ -1,0 +1,26 @@
+[project]
+name = "copilot-hub"
+version = "1.0.0"
+description = "GitHub Copilot 账号共享代理系统"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.115.0",
+    "uvicorn[standard]>=0.32.0",
+    "aiosqlite>=0.20.0",
+    "httpx[http2,socks]>=0.28.0",
+    "cryptography>=43.0.0",
+    "python-multipart>=0.0.12",
+    "bcrypt>=4.0.0",
+    "orjson>=3.9.0",
+    "uvloop>=0.19.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0.0",
+    "pytest-asyncio>=0.24.0",
+]
+
+[tool.uv]
+# 这是一个应用项目，不需要作为 Python 包安装
+package = false
